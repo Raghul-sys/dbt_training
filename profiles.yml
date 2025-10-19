@@ -1,0 +1,13 @@
+dbt_training_project:
+  outputs:
+    dev:
+      account: 
+      database: staging
+      password: 
+      role: 
+      schema: stg
+      threads: 4
+      type: snowflake
+      user: 
+      warehouse: COMPUTE_WH
+  target: dev

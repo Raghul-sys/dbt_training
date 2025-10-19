@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_orders_table
+    description: Staging table for raw orders data - materialized as table for performance
+    config:
+      materialized: table
+    columns:
+      - name: ordernumber
+        description: Unique identifier for each order
+        tests:
+          - not_null
+      - name: orderlinenumber
+        description: Line number within the order
+      - name: quantityordered
+        description: Quantity of items ordered
+        tests:
+          - not_null
+      - name: priceeach
+        description: Price per item
+      - name: sales
+        description: Total sales amount for the line
+        tests:
+          - not_null
+      - name: orderdate
+        description: Date when the order was placed
+        tests:
+          - not_null
+      - name: status
+        description: Current status of the order
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Shipped', 'Cancelled', 'On Hold', 'Resolved', 'Disputed', 'In Process']
+      - name: customername
+        description: Name of the customer
+        tests:
+          - not_null
+      - name: productcode
+        description: Unique product identifier
+        tests:
+          - not_null
+      - name: productline
+        description: Product line category
+      - name: country
+        description: Customer country
+      - name: city
+        description: Customer city
